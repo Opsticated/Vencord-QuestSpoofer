@@ -159,8 +159,6 @@ authors: [{ name: "David2379", id: 681245724691660828n },  { name: "Afonso", id:
     settings: Settings,
 
     start() {
-        console.log(`[${pluginName}] Started`);
-
         if (Settings.store.checkForUpdates) {
             checkForUpdates(spacedPluginName);
         }
@@ -176,8 +174,6 @@ authors: [{ name: "David2379", id: 681245724691660828n },  { name: "Afonso", id:
     },
 
     stop() {
-        console.log(`[${pluginName}] Stopped`);
-
         observer?.disconnect();
         observer = null;
 
