@@ -117,7 +117,7 @@ function syncButton() {
     if (!button)
         button = createButton();
 
-    // Discord currently exposes a headingControls container on the Quest page. Put the button there when possible.
+    // First fallback: Try the Quest page heading controls.
     const headingControls =
         document.querySelector<HTMLElement>(
             'div[class*="headingControls"]'
@@ -131,7 +131,60 @@ function syncButton() {
         return;
     }
 
-    // Fallback: If Discord changes the Quest header classes, the plugin still works by displaying a floating button.
+    // Intermediate fallback: Place the full button beside the Orbs counter.
+    const orbCounter = Array.from(
+        document.querySelectorAll<HTMLElement>(
+            'button, [role="button"]'
+        )
+    ).find(el => {
+        const rect = el.getBoundingClientRect();
+
+        return (
+            rect.width > 0 &&
+            rect.height > 0 &&
+            rect.top >= 0 &&
+            rect.top < 140 &&
+            rect.right > window.innerWidth * 0.55 &&
+            /\d/.test(el.textContent ?? "") &&
+            !!el.querySelector("svg, img")
+        );
+    });
+
+    if (orbCounter?.parentElement) {
+        const container = orbCounter.parentElement;
+
+        styleButton(button, false);
+
+        // Keep the complete button text and prevent shrinking.
+        Object.assign(button.style, {
+            width: "max-content",
+            minWidth: "max-content",
+            maxWidth: "none",
+            padding: "8px 12px",
+            fontSize: "14px",
+            whiteSpace: "nowrap",
+            flex: "0 0 auto",
+            flexShrink: "0",
+            margin: "0"
+        });
+
+        // Align the Orbs counter and button horizontally.
+        Object.assign(container.style, {
+            display: "flex",
+            flexDirection: "row",
+            alignItems: "center",
+            flexWrap: "nowrap",
+            gap: "6px",
+            overflow: "visible"
+        });
+
+        if (button.parentElement !== container)
+            container.insertBefore(button, orbCounter);
+
+        return;
+    }
+
+    // Final fallback: Floating button.
     if (button.parentElement !== document.body)
         document.body.appendChild(button);
 

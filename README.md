@@ -41,7 +41,7 @@ This is a custom plugin for a Vencord build from source.
 
 - Supported task types are `WATCH_VIDEO`, `WATCH_VIDEO_ON_MOBILE`, `PLAY_ON_DESKTOP`, `STREAM_ON_DESKTOP`, and `PLAY_ACTIVITY`.
 - The button appears beside the Quests page's sorting and filtering controls when their container is available.
-Otherwise, it appears as a floating button near the top-right corner.
+Otherwise, it will be added next to the orb counter in the top right corner of the Quests page or as a floating button near the top-right corner.
 - The button is removed when you leave the Quests page or disable the plugin.
 - Streaming tasks require an active stream with at least one viewer.
 - Quests are processed sequentially, and completion takes time. Notifications report activity and completion.
